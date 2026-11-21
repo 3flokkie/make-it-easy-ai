@@ -8,10 +8,13 @@ Auto Studio Pipeline — Make It Easy AI
 4. Рендерит RU/EN/DE (60fps, --crf=14, --concurrency=2 --gl=angle), синхронизирует в LocalSync и заливает в очереди Azure.
 """
 import argparse
+import base64
+import json
 import os
 import shutil
 import subprocess
 import sys
+import urllib.request
 
 ROOT = "/Users/sashasyrota/PycharmProjects/WelcomeScreen"
 VIDEO_ENGINE = f"{ROOT}/video-engine"
@@ -27,6 +30,89 @@ def run(cmd, cwd=None):
     env = os.environ.copy()
     env["PATH"] = f"/opt/homebrew/bin:{env.get('PATH', '')}"
     subprocess.run(cmd, cwd=cwd, env=env, check=True)
+
+
+def load_env():
+    env_path = f"{SCRIPTS}/.env"
+    if os.path.exists(env_path):
+        with open(env_path, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    k, v = line.split("=", 1)
+                    os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+def ensure_voice_and_words(topic: str, slug: str):
+    load_env()
+    gemini_key = os.environ.get("GEMINI_API_KEY", "")
+    el_key = os.environ.get("ELEVENLABS_API_KEY", "")
+    voice_id = "pNInz6obpgDQGcFmaJgB"  # Adam
+
+    for lang in ("ru", "en", "de"):
+        out_dir = f"{VIDEO_ENGINE}/public/{slug}_{lang}"
+        mp3_path = f"{out_dir}/voice.mp3"
+        words_path = f"{out_dir}/words.json"
+        if os.path.exists(mp3_path) and os.path.exists(words_path):
+            print(f"[VOICE] Already exists: {slug}_{lang}")
+            continue
+        if not gemini_key or not el_key:
+            print(f"[VOICE] Skip {lang}: missing GEMINI_API_KEY or ELEVENLABS_API_KEY")
+            continue
+
+        os.makedirs(out_dir, exist_ok=True)
+        lang_name = {"ru": "Russian", "en": "English", "de": "German"}[lang]
+        g_req = urllib.request.Request(
+            f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}",
+            data=json.dumps({
+                "contents": [{
+                    "parts": [{
+                        "text": f"Write a punchy 60-second YouTube Shorts narration script in {lang_name} about: {topic}. Plain spoken text only, no stage directions, no markdown."
+                    }]
+                }]
+            }).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(g_req, timeout=30) as resp:
+            g_data = json.loads(resp.read().decode())
+        script_text = g_data["candidates"][0]["content"]["parts"][0]["text"].strip()
+
+        el_req = urllib.request.Request(
+            f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps",
+            data=json.dumps({
+                "text": script_text,
+                "model_id": "eleven_multilingual_v2",
+            }).encode(),
+            headers={"Content-Type": "application/json", "xi-api-key": el_key},
+        )
+        with urllib.request.urlopen(el_req, timeout=60) as resp:
+            el_data = json.loads(resp.read().decode())
+
+        with open(mp3_path, "wb") as f:
+            f.write(base64.b64decode(el_data["audio_base64"]))
+
+        align = el_data.get("alignment", {})
+        chars = align.get("characters", [])
+        starts = align.get("character_start_times_seconds", [])
+        ends = align.get("character_end_times_seconds", [])
+        words = []
+        cur_w, w_start, w_end = "", None, 0.0
+        for ch, st, en in zip(chars, starts, ends):
+            if ch.isspace():
+                if cur_w:
+                    words.append({"word": cur_w, "start": round(w_start, 3), "end": round(w_end, 3)})
+                    cur_w, w_start = "", None
+            else:
+                if w_start is None:
+                    w_start = st
+                cur_w += ch
+                w_end = en
+        if cur_w:
+            words.append({"word": cur_w, "start": round(w_start, 3), "end": round(w_end, 3)})
+
+        with open(words_path, "w", encoding="utf-8") as f:
+            json.dump(words, f, ensure_ascii=False, indent=2)
+        print(f"[VOICE] Generated {slug}_{lang} ({len(words)} words)")
 
 
 def sync_analytics():
@@ -96,6 +182,7 @@ def main():
     args = parser.parse_args()
 
     sync_analytics()
+    ensure_voice_and_words(args.topic, args.slug)
     if not args.skip_claude:
         generate_3d_scene_with_claude(args.topic, args.comp, args.slug)
     render_qa_and_deploy(args.comp, args.prefix, args.slug)
