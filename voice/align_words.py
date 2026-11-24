@@ -15,7 +15,7 @@ model = WhisperModel("base", device="cpu", compute_type="int8")
 allw = {}
 for l in lines:
     audio = load16k(d / f"line_{l['i']}.wav")
-    segs, _ = model.transcribe(audio, language="ru", word_timestamps=True, vad_filter=False)
+    segs, _ = model.transcribe(audio, language=(sys.argv[2] if len(sys.argv) > 2 else "ru"), word_timestamps=True, vad_filter=False)
     words = [{"word": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)}
              for s in segs for w in (s.words or []) if w.word.strip()]
     allw[l["i"]] = words

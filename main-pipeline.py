@@ -1764,8 +1764,8 @@ JSON to translate:
             return en_episodes, en_meta
         except Exception as error:
             print(f"⚠️ Попытка перевода через {candidate_model}: {error}")
-    print("⚠️ Не удалось перевести через Gemini, оставляем оригинал для EN.")
-    return episodes, series_meta
+    print("⛔ Не удалось перевести через Gemini — EN-версию пропускаем (не публикуем русский текст под видом EN).")
+    return None, None
 
 
 def save_multiplatform_metadata(
@@ -1962,8 +1962,9 @@ def build_single_short(index: int = 1) -> list[Path]:
     if enable_english:
         print("🇺🇸 [3/5] Рендер АНГЛИЙСКОЙ версии...")
         episodes_en, series_meta_en = translate_series_to_english(episodes_ru, series_meta_ru)
-        en_video = render_story_video(episodes_en, series_meta_en, timestamp, index=index, lang="en")
-        generated_videos.append(en_video)
+        if episodes_en is not None:
+            en_video = render_story_video(episodes_en, series_meta_en, timestamp, index=index, lang="en")
+            generated_videos.append(en_video)
 
     if os.getenv("UPLOAD_TO_YOUTUBE", "1").lower() in {"1", "true", "yes"}:
         defer_en = os.getenv("DEFER_EN_UPLOAD", "0").lower() in {"1", "true", "yes"}

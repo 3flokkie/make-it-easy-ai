@@ -38,6 +38,7 @@ import random
 import re
 import shutil
 import socket
+import ssl
 import subprocess
 import sys
 import tempfile
@@ -588,7 +589,7 @@ def chat_api(video_id: str, token: str) -> Iterator[list[ChatMsg]]:
 # ---- Twitch: anonymous IRC (no OAuth app, no API key) ----
 
 TWITCH_IRC_HOST = "irc.chat.twitch.tv"
-TWITCH_IRC_PORT = 6667
+TWITCH_IRC_PORT = 6697  # TLS (6667 was plaintext)
 TWITCH_IDLE_TIMEOUT = 360.0  # Twitch PINGs ~every 5 min; silence longer than this = dead socket
 _TAG_UNESCAPE = {":": ";", "s": " ", "\\": "\\", "r": "\r", "n": "\n"}
 
@@ -653,7 +654,8 @@ class TwitchChatError(RuntimeError):
 
 def _twitch_connect(channel: str, host: str, port: int) -> tuple[socket.socket, str]:
     nick = f"justinfan{random.randint(10000, 99999)}"
-    sock = socket.create_connection((host, port), timeout=15)
+    raw = socket.create_connection((host, port), timeout=15)
+    sock = ssl.create_default_context().wrap_socket(raw, server_hostname=host) if port == 6697 else raw
     sock.sendall((
         "CAP REQ :twitch.tv/tags twitch.tv/commands\r\n"  # tags → tmi-sent-ts timestamps
         "PASS oauth:none\r\n"  # anonymous read-only login: any PASS + justinfanNNNN nick

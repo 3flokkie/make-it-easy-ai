@@ -91,6 +91,7 @@ def _load_credentials(token_name: str, scopes: list[str]):
 
         with open(token_path, "wb") as token:
             pickle.dump(creds, token)
+        os.chmod(token_path, 0o600)  # OAuth token: owner-only
 
     return creds
 
@@ -119,7 +120,17 @@ def get_analytics_service(token_name: str = "token.pickle"):
     return build("youtubeAnalytics", "v2", credentials=creds)
 
 
-def enqueue_failed_upload(video_path: str, title: str, description: str) -> None:
+def infer_token_name(video_path: str) -> str:
+    """Channel by file suffix: *_EN.mp4 → EN channel, *_DE.mp4 → DE channel, otherwise the main RU channel."""
+    p = str(video_path)
+    if p.endswith("_EN.mp4"):
+        return "token_en.pickle"
+    if p.endswith("_DE.mp4"):
+        return "token_de.pickle"
+    return "token.pickle"
+
+
+def enqueue_failed_upload(video_path: str, title: str, description: str, token_name: str | None = None) -> None:
     """Сохраняет готовый ролик в очередь отложенной загрузки, если YouTube вернул лимит."""
     QUEUE_FILE.parent.mkdir(parents=True, exist_ok=True)
     queue: list[dict[str, str]] = []
@@ -134,6 +145,7 @@ def enqueue_failed_upload(video_path: str, title: str, description: str) -> None
             "video_path": abs_path,
             "title": str(title)[:98],
             "description": description,
+            "token_name": token_name or infer_token_name(abs_path),
         })
         QUEUE_FILE.write_text(json.dumps(queue, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"📥 Ролик сохранён в очередь авто-дозагрузки ({QUEUE_FILE.name}): {Path(video_path).name}")
@@ -158,7 +170,8 @@ def flush_pending_uploads() -> list[str]:
         vpath = item.get("video_path", "")
         if not vpath or not os.path.exists(vpath):
             continue
-        vid_id = upload_short(vpath, item.get("title", "Make It Easy AI"), item.get("description", ""), enqueue_on_limit=False)
+        vid_id = upload_short(vpath, item.get("title", "Make It Easy AI"), item.get("description", ""), enqueue_on_limit=False,
+                              token_name=item.get("token_name") or infer_token_name(vpath))
         if vid_id:
             uploaded_ids.append(vid_id)
         else:
@@ -175,16 +188,20 @@ def upload_short(
     title: str,
     description: str = "#shorts #ai #makeiteasyai",
     enqueue_on_limit: bool = True,
-    token_name: str = "token.pickle",
+    token_name: str | None = None,
 ) -> str | None:
     """Загружает готовый файл на YouTube с авто-определением языка (RU/EN) и защитой от потери при uploadLimitExceeded."""
+    token_name = token_name or infer_token_name(video_path)
     youtube = get_authenticated_service(token_name=token_name)
 
     has_cyrillic = bool(re.search(r"[а-яА-ЯёЁ]", f"{title} {description}"))
-    is_en = str(video_path).endswith("_EN.mp4") or not has_cyrillic
-    lang_code = "en" if is_en else "ru"
+    is_de = str(video_path).endswith("_DE.mp4") or (not has_cyrillic and bool(re.search(r"[äöüßÄÖÜ]", f"{title} {description}")))
+    is_en = not is_de and (str(video_path).endswith("_EN.mp4") or not has_cyrillic)
+    lang_code = "de" if is_de else ("en" if is_en else "ru")
 
-    if is_en:
+    if is_de:
+        tags = ["was wäre wenn", "make it easy ai", "ki", "erklärt", "shorts", "viral"]
+    elif is_en:
         tags = ["what if", "make it easy ai", "science animation", "explained", "shorts", "viral"]
     else:
         tags = ["что если", "make it easy ai", "научпоп", "анимация", "всё сложное просто", "шортс"]
@@ -225,7 +242,7 @@ def upload_short(
     except HttpError as err:
         if "uploadLimitExceeded" in str(err) and enqueue_on_limit:
             print("⚠️ Достигнут суточный лимит YouTube (uploadLimitExceeded) — ставим готовый файл в очередь!")
-            enqueue_failed_upload(video_path, title, description)
+            enqueue_failed_upload(video_path, title, description, token_name)
             return None
         raise
 

@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from gemini_tts import client, synth
 
 src, out = Path(sys.argv[1]), Path(sys.argv[2]); voice = sys.argv[3] if len(sys.argv) > 3 else "Charon"
+lang = sys.argv[4] if len(sys.argv) > 4 else "ru"  # whisper language: ru | en | de
 out.mkdir(parents=True, exist_ok=True)
 md = src.read_text(encoding="utf-8")
 block = md.split("## Текст для озвучки", 1)[1].split("\n## ", 1)[0]
@@ -41,14 +42,31 @@ print(f"voice: {dur:.2f}s, gain {g:+.1f} dB, now {lufs(voice_wav):.1f} LUFS")
 
 from faster_whisper import WhisperModel
 a16 = np.interp(np.linspace(0, len(x) - 1, int(len(x) * 16000 / sr)), np.arange(len(x)), x).astype(np.float32)
-segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a16, language="ru", word_timestamps=True)
+segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a16, language=lang, word_timestamps=True)
 heard = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in s.words if w.word.strip()]
-# map script words onto heard timings proportionally (whisper may split/merge words)
+# map script words onto heard words by text (sequence matching); interpolate the rest
+import difflib, re as _re
 script_words = text.split()
+if not heard:
+    raise SystemExit("whisper heard nothing — check the voice file")
+norm = lambda w: _re.sub(r"[^\w]", "", w.lower().replace("ё", "е"))
+sm = difflib.SequenceMatcher(a=[norm(w) for w in script_words], b=[norm(h["w"]) for h in heard], autojunk=False)
+anchor = {}
+for blk in sm.get_matching_blocks():
+    for d in range(blk.size):
+        anchor[blk.a + d] = heard[blk.b + d]
 words = []
+known = sorted(anchor)
 for k, sw in enumerate(script_words):
-    j = min(len(heard) - 1, round(k * len(heard) / len(script_words)))
-    words.append({"word": sw, "start": heard[j]["s"], "end": heard[j]["e"]})
+    if k in anchor:
+        h = anchor[k]; words.append({"word": sw, "start": h["s"], "end": h["e"]}); continue
+    prev = max([i for i in known if i < k], default=None); nxt = min([i for i in known if i > k], default=None)
+    t0 = anchor[prev]["e"] if prev is not None else 0.0
+    t1 = anchor[nxt]["s"] if nxt is not None else heard[-1]["e"]
+    a = (k - (prev if prev is not None else -1)); b = ((nxt if nxt is not None else len(script_words)) - (prev if prev is not None else -1))
+    st = t0 + (t1 - t0) * (a - 1) / max(1, b - 1)
+    words.append({"word": sw, "start": round(st, 3), "end": round(st + (t1 - t0) / max(1, b - 1), 3)})
+print(f"aligned {len(anchor)}/{len(script_words)} words by text, rest interpolated")
 (out / "words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8")
 # sentence boundaries per script line (used for scene timing)
 sent, k = [], 0

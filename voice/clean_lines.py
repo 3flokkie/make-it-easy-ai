@@ -22,7 +22,7 @@ for l in lines:
     tmp = d / f"_tmp_{l['i']}.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", SIL, str(tmp)], check=True)
     gain = TARGET - lufs(tmp)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", f"volume={gain:.2f}dB,alimiter=limit=0.89",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false",
                     "-ar", "24000", "-ac", "1", str(p)], check=True)
     tmp.unlink()
     with wave.open(str(p)) as w:

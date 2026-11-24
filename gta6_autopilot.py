@@ -8,6 +8,7 @@ GTA 6 Stream & Video Autopilot:
 """
 
 import argparse
+import os
 import json
 import subprocess
 import sys
@@ -79,9 +80,10 @@ def search_videos(queries: list[str]) -> list[dict[str, str]]:
 def clip_video(url: str) -> list[Path]:
     """Runs stream_clipper.py on a URL and returns newly created mp4 files."""
     before = set(STREAM_SHORTS_DIR.glob("*.mp4")) if STREAM_SHORTS_DIR.exists() else set()
-    cmd = [sys.executable, str(SCRIPTS_DIR / "stream_clipper.py"), "--url", url]
+    cmd = [sys.executable, str(SCRIPTS_DIR / "stream_clipper.py"), url]  # url is positional in stream_clipper
     print(f"🎬 Running stream_clipper for {url}...")
-    res = subprocess.run(cmd)
+    # the autopilot uploads itself → stop stream_clipper from uploading a second copy
+    res = subprocess.run(cmd, env={**os.environ, "UPLOAD_TO_YOUTUBE": "0"})
     if res.returncode != 0:
         print(f"⚠️ stream_clipper exited with {res.returncode} for {url}")
         return []
@@ -107,6 +109,9 @@ def main() -> None:
 
     for v in candidates[: args.limit]:
         clips = clip_video(v["url"])
+        if not clips:
+            print(f"⚠️ No clips for {v['id']} — not marking as processed, will retry next run.")
+            continue
         processed.add(v["id"])
         save_processed(processed)
 
@@ -120,7 +125,7 @@ def main() -> None:
                 f"Clipped from: {v['title']}\n\n"
                 "#shorts #gta6 #gtavi #gaming #ai"
             )
-            upload_short(str(clip_path), short_title, short_desc)
+            upload_short(str(clip_path), short_title, short_desc, token_name="token_channel2.pickle")  # GTA → NightMode channel
 
 
 if __name__ == "__main__":

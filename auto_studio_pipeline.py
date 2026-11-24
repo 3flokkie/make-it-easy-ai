@@ -20,7 +20,7 @@ ROOT = "/Users/sashasyrota/PycharmProjects/WelcomeScreen"
 VIDEO_ENGINE = f"{ROOT}/video-engine"
 SCRIPTS = f"{ROOT}/scripts"
 LOCAL_SYNC = "/Users/sashasyrota/Library/CloudStorage/GoogleDrive-syrotaoleksandr2@gmail.com/Мой диск/WelcomeScreen_LocalSync"
-SSH_KEY = "/Users/sashasyrota/Downloads/makeiteasy_key988.pem"
+SSH_KEY = os.getenv("AZURE_SSH_KEY") or next((p for p in (os.path.expanduser("~/.ssh/makeiteasy_key988.pem"), "/Users/sashasyrota/Downloads/makeiteasy_key988.pem") if os.path.exists(p)), os.path.expanduser("~/.ssh/makeiteasy_key988.pem"))
 AZURE_HOST = "azureuser@4.233.101.138"
 CLAUDE_BIN = "/opt/homebrew/bin/claude"
 
@@ -63,7 +63,7 @@ def ensure_voice_and_words(topic: str, slug: str):
         os.makedirs(out_dir, exist_ok=True)
         lang_name = {"ru": "Russian", "en": "English", "de": "German"}[lang]
         g_req = urllib.request.Request(
-            f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}",
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",  # key goes in a header, never in the URL (URLs end up in tracebacks/logs)
             data=json.dumps({
                 "contents": [{
                     "parts": [{
@@ -71,7 +71,7 @@ def ensure_voice_and_words(topic: str, slug: str):
                     }]
                 }]
             }).encode(),
-            headers={"Content-Type": "application/json"},
+            headers={"Content-Type": "application/json", "x-goog-api-key": gemini_key},
         )
         with urllib.request.urlopen(g_req, timeout=30) as resp:
             g_data = json.loads(resp.read().decode())
@@ -117,7 +117,7 @@ def ensure_voice_and_words(topic: str, slug: str):
 
 def sync_analytics():
     run([
-        "scp", "-i", SSH_KEY, "-o", "StrictHostKeyChecking=no",
+        "scp", "-i", SSH_KEY, "-o", "StrictHostKeyChecking=accept-new",
         f"{AZURE_HOST}:~/app/scripts/optimizer_summary.md",
         f"{SCRIPTS}/optimizer_summary.md",
     ])
@@ -166,7 +166,7 @@ def render_qa_and_deploy(comp_name: str, prefix: str, slug: str):
         ], cwd=VIDEO_ENGINE)
         shutil.copy2(out_path, f"{LOCAL_SYNC}/{filename}")
         run([
-            "scp", "-i", SSH_KEY, "-o", "StrictHostKeyChecking=no",
+            "scp", "-i", SSH_KEY, "-o", "StrictHostKeyChecking=accept-new",
             out_path, f"{AZURE_HOST}:~/app/{queue_dir}/{filename}",
         ])
         print(f"[DEPLOYED] {filename} -> {queue_dir}")

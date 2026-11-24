@@ -1,5 +1,5 @@
 """Stylised toon-shaded 3D world for flat/2.5D characters (reference look: @kaktakdub shorts).
-Usage: gen_toon_world.py <out.png> "<scene description>" """
+Usage: gen_toon_world.py <out.png> "<scene description>" [ref.png]   (REF image: keep the same room/layout, change only what the description says) """
 import io, sys
 from pathlib import Path
 from PIL import Image
@@ -13,11 +13,19 @@ STYLE = ("Stylised toon-shaded 3D game scene like a cosy cartoon mobile game: si
          "of the frame height. A wide EMPTY floor area in the lower half where two people could stand; furniture only along the edges. "
          "NO people, NO characters, NO text.")
 out, desc = Path(sys.argv[1]), sys.argv[2]
+ref = Path(sys.argv[3]) if len(sys.argv) > 3 else None
 out.parent.mkdir(parents=True, exist_ok=True)
 client = genai.Client(api_key=load_key())
-r = client.models.generate_content(model=MODEL, contents=[desc + " " + STYLE],
+parts = ([types.Part.from_bytes(data=ref.read_bytes(), mime_type="image/png"), "Keep exactly the same room, camera, furniture and layout as this image; change only: "] if ref else []) + [desc + " " + STYLE]
+r = client.models.generate_content(model=MODEL, contents=parts,
         config=types.GenerateContentConfig(response_modalities=["IMAGE"]))
-img = next(Image.open(io.BytesIO(p.inline_data.data)).convert("RGB") for p in r.candidates[0].content.parts if p.inline_data)
-w, h = img.size; tw = int(h * 9 / 16)
-if w > tw: img = img.crop(((w - tw) // 2, 0, (w - tw) // 2 + tw, h))
+parts_out = (r.candidates[0].content.parts or []) if r.candidates else []
+img = next((Image.open(io.BytesIO(p.inline_data.data)).convert("RGB") for p in parts_out if p.inline_data), None)
+if img is None:
+    raise SystemExit(f"no image returned (safety filter or empty answer): {r.candidates[0].finish_reason if r.candidates else 'no candidates'}")
+w, h = img.size
+if w / h > 9 / 16:   # too wide → crop width
+    tw = int(h * 9 / 16); img = img.crop(((w - tw) // 2, 0, (w - tw) // 2 + tw, h))
+else:                # too tall → crop height (never stretch)
+    th = int(w * 16 / 9); img = img.crop((0, (h - th) // 2, w, (h - th) // 2 + th))
 img.resize((1080, 1920), Image.LANCZOS).save(out); print("saved", out, img.size)

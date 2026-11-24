@@ -634,6 +634,7 @@ def process_stream_to_short(stream_url: str | None = None, duration: int = 45, l
                 str(out_path),
                 meta_bundle["youtube_shorts"]["title"],
                 meta_bundle["youtube_shorts"]["description"],
+                token_name=os.getenv("STREAM_UPLOAD_TOKEN", "token_channel2.pickle"),  # GTA clips → NightMode channel
             )
         except Exception as err:
             print(f"⚠️ Видео готово, но загрузка на YouTube потребовала авторизации: {err}")

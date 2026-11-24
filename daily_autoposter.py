@@ -55,6 +55,20 @@ def sync_and_archive_to_gdrive() -> None:
         return
     moved_count = 0
     moved_bytes = 0
+    # never archive (= delete locally) videos that a queue still needs: the deferred EN short and the
+    # YouTube retry queue — they used to be moved to Drive before their slot, so they were never published
+    keep: set[str] = set()
+    for qf in (OUTPUT_ROOT / "videos" / "pending_en_upload.json", OUTPUT_ROOT / "pending_youtube_queue.json",
+               Path(__file__).resolve().parent / "output" / "pending_youtube_queue.json"):
+        try:
+            data = json.loads(qf.read_text(encoding="utf-8")) if qf.exists() else None
+        except Exception:
+            data = None
+        items = data if isinstance(data, list) else ([data] if isinstance(data, dict) else [])
+        for it in items:
+            for k in ("video_file", "video_path"):
+                if isinstance(it, dict) and it.get(k):
+                    keep.add(str(Path(it[k]).resolve()))
     for category in ("longform", "waterfall_shorts", "videos", "stream_shorts"):
         local_dir = OUTPUT_ROOT / category
         if not local_dir.exists():
@@ -64,7 +78,7 @@ def sync_and_archive_to_gdrive() -> None:
         for item in local_dir.iterdir():
             if item.is_file() and (item.suffix.lower() in {".mp4", ".json", ".meta.json"}):
                 # Не переносим файл очереди pending_en_upload.json, пока он нужен скрипту
-                if item.name == "pending_en_upload.json":
+                if item.name == "pending_en_upload.json" or str(item.resolve()) in keep:
                     continue
                 try:
                     dest = target_dir / item.name

@@ -291,7 +291,8 @@ Return strictly valid JSON:
                 return data
         except Exception as e:
             print(f"⚠️ Ошибка перевода ({model_name}): {e}")
-    return script_ru
+    print("⛔ Перевод не удался — EN-версию пропускаем (не публикуем русский текст под видом EN).")
+    return None
 
 
 # ============================================================================
@@ -1076,7 +1077,8 @@ def build_longform_and_waterfall_shorts(
 
     results: dict[str, Any] = {"ru": {}, "en": {}}
 
-    for lang_code, script_data in [("ru", script_ru)] + ([("en", translate_longform_to_english(script_ru))] if enable_en else []):
+    _en_script = translate_longform_to_english(script_ru) if enable_en else None
+    for lang_code, script_data in [("ru", script_ru)] + ([("en", _en_script)] if _en_script else []):
         is_en = lang_code == "en"
         tag = "EN" if is_en else "RU"
         chapters = script_data.get("chapters", [])

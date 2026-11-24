@@ -127,11 +127,16 @@ def process_channel(token_name: str, my_handle: str, is_gaming_channel: bool = F
             else:
                 reply_text = generate_smart_reply(text_in, title)
 
-            yt.comments().insert(
-                part="snippet",
-                body={"snippet": {"parentId": cid, "textOriginal": reply_text}},
-            ).execute()
+            try:
+                yt.comments().insert(
+                    part="snippet",
+                    body={"snippet": {"parentId": cid, "textOriginal": reply_text}},
+                ).execute()
+            except Exception as err:
+                print(f"⚠️ [{token_name}] reply failed for {cid}: {err}")
+                continue
             replied.add(cid)
+            save_replied(replied)  # persist after every reply so a crash never causes duplicate answers
             new_replies += 1
             print(f"✅ [{token_name}] Replied to {top.get('authorDisplayName')} ({vid}): {reply_text[:60]}...")
 
