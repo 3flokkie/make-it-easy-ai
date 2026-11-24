@@ -9,7 +9,9 @@ from google import genai
 from google.genai import types
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL = "gemini-3-pro-image"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from gemini_client import make_client, model
+MODEL = model("image")
 
 def load_key():
     for line in (ROOT / ".env").read_text().splitlines():
@@ -42,7 +44,7 @@ def main():
     ref_path, out_dir = Path(sys.argv[1]), Path(sys.argv[2])
     out_dir.mkdir(parents=True, exist_ok=True)
     ref = ref_path.read_bytes()
-    client = genai.Client(api_key=load_key())
+    client = make_client()
     green = ("Isolate the character on a perfectly flat pure green #00FF00 background. "
              "Full body, standing, facing the viewer, same cartoon 3D chibi style, same colors, "
              "same thin golden outline. No shadow on the ground, no table, no props, no text.")

@@ -6,7 +6,8 @@ from PIL import Image
 from google import genai
 from google.genai import types
 sys.path.insert(0, str(Path(__file__).parent))
-from gen_sprites import load_key, MODEL
+from gen_sprites import MODEL
+from gemini_client import make_client
 STYLE = ("Stylised toon-shaded 3D game scene like a cosy cartoon mobile game: simple rounded shapes, clean flat colours, "
          "soft cel shading, minimal textures, slightly chunky cartoon proportions, crisp edges, soft ambient occlusion, gentle depth of field. "
          "NOT photorealistic, no realistic fabric or wood grain. Vertical 9:16. Camera at the eye level of a standing adult, straight horizon at ~45% "
@@ -15,7 +16,7 @@ STYLE = ("Stylised toon-shaded 3D game scene like a cosy cartoon mobile game: si
 out, desc = Path(sys.argv[1]), sys.argv[2]
 ref = Path(sys.argv[3]) if len(sys.argv) > 3 else None
 out.parent.mkdir(parents=True, exist_ok=True)
-client = genai.Client(api_key=load_key())
+client = make_client()
 parts = ([types.Part.from_bytes(data=ref.read_bytes(), mime_type="image/png"), "Keep exactly the same room, camera, furniture and layout as this image; change only: "] if ref else []) + [desc + " " + STYLE]
 r = client.models.generate_content(model=MODEL, contents=parts,
         config=types.GenerateContentConfig(response_modalities=["IMAGE"]))

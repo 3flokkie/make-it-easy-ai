@@ -1,17 +1,14 @@
 """Gemini TTS helper. Usage: gemini_tts.py <out.wav> <voice> <text>  (24 kHz mono PCM16 WAV)"""
 import sys, wave
 from pathlib import Path
-from google import genai
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from gemini_client import make_client, model
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL = "gemini-2.5-flash-preview-tts"
+MODEL = model("tts")
 
 def client():
-    for line in (ROOT / ".env").read_text().splitlines():
-        if line.startswith("GEMINI_API_KEY="):
-            key = line.split("=", 1)[1].strip().strip('"').strip("'")
-            return genai.Client(api_key=key, http_options={"api_version": "v1beta"})
-    raise SystemExit("GEMINI_API_KEY missing")
+    return make_client("v1beta")
 
 def synth(c, text, voice, out):
     r = c.models.generate_content(
