@@ -192,7 +192,7 @@ def upload_short(
     body = {
         "snippet": {
             "title": str(title)[:98],
-            "description": description,
+            "description": str(description).replace("<", "").replace(">", "→")[:4900],
             "tags": tags,
             "categoryId": "24",
             "defaultLanguage": lang_code,

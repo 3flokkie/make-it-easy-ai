@@ -330,6 +330,8 @@ class RollingRecorder:
 
     def _supervise(self) -> None:
         backoff = 5
+        offline_hits = 0
+        self.offline = False
         while not self._stop.is_set():
             if self.proc is None or self.proc.poll() is not None:
                 if self.proc is not None:
@@ -339,13 +341,22 @@ class RollingRecorder:
                     backoff = min(backoff * 2, 60)
                 try:
                     self._spawn()
+                    offline_hits = 0
                 except Exception as e:  # noqa: BLE001
                     log(f"⚠️  could not (re)start recorder: {e}")
                     self.proc = None
+                    low = str(e).lower()
+                    if "offline" in low or "not currently live" in low:
+                        offline_hits += 1
+                        if offline_hits >= 3:
+                            log("🛑 stream went offline — detaching so autopilot switches to next live streamer")
+                            self.offline = True
+                            return
                     self._stop.wait(backoff)
                     continue
             else:
                 backoff = 5
+                offline_hits = 0
             self._stop.wait(3)
 
     def start(self) -> None:
@@ -1419,6 +1430,9 @@ def main(argv: list[str] | None = None) -> None:
         f"clip {args.clip_sec}s, cooldown {args.cooldown}s, upload={'off' if args.no_upload else 'on'}")
     try:
         for batch in open_chat(args.chat_source, args.url, stream.video_id, args.token, work):
+            if getattr(recorder, "offline", False):
+                log("🛑 recorder reported stream offline — exiting cleanly")
+                break
             detector.add([m.ts for m in batch])
             recent_chat.extend(batch)
             spike, n_win, win_rate, base_rate = detector.evaluate()

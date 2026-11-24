@@ -2,364 +2,653 @@
   "version": 1,
   "channels": {
     "token.pickle": {
-      "updated_at": "2026-11-19T15:30:53+00:00",
+      "updated_at": "2026-11-23T11:57:50+00:00",
       "channel_title": "Make It Easy Ai",
       "data_source": "analytics",
       "videos_analyzed": 11,
-      "runs": 2,
+      "runs": 3,
       "weights": {
         "cover_hooks": {
-          "GTA 6 WHAT?! HOW?!": 1.0,
-          "HOW DID HE DO THAT?!": 1.0,
-          "NO WAY THIS HAPPENED!": 1.0,
-          "WAIT FOR THE END...": 1.0
+          "GTA 6 WHAT?! HOW?!": 1.15,
+          "HOW DID HE DO THAT?!": 1.05,
+          "NO WAY THIS HAPPENED!": 1.2941,
+          "WAIT FOR THE END...": 0.85
         },
         "titles": {
-          "GTA 6 WHAT?! HOW DID HE DO THAT?! 😱🔥 #shorts": 1.0,
-          "GTA 6 NO WAY THIS HAPPENED LIVE 🤯🔥 #shorts": 1.0,
-          "GTA 6 CHAT WENT INSANE AT THIS MOMENT 💀🔥 #shorts": 1.0,
-          "GTA 6 WAIT FOR THE ENDING 😳🔥 #shorts": 1.0
+          "GTA 6 WHAT?! HOW DID HE DO THAT?! 😱🔥 #shorts": 1.1,
+          "GTA 6 NO WAY THIS HAPPENED LIVE 🤯🔥 #shorts": 1.348,
+          "GTA 6 CHAT WENT INSANE AT THIS MOMENT 💀🔥 #shorts": 1.15,
+          "GTA 6 WAIT FOR THE ENDING 😳🔥 #shorts": 0.9
         }
       },
       "arm_stats": {
         "cover_hooks": {
           "GTA 6 WHAT?! HOW?!": {
-            "weight": 1.0,
+            "weight": 1.15,
             "n": 0,
             "mean_score": null,
-            "z": null
+            "z": null,
+            "gemini_mult": 1.15
           },
           "HOW DID HE DO THAT?!": {
-            "weight": 1.0,
+            "weight": 1.05,
             "n": 0,
             "mean_score": null,
-            "z": null
+            "z": null,
+            "gemini_mult": 1.05
           },
           "NO WAY THIS HAPPENED!": {
-            "weight": 1.0,
-            "n": 0,
-            "mean_score": null,
-            "z": null
+            "weight": 1.2941,
+            "n": 1,
+            "mean_score": 57.5,
+            "z": 0.437,
+            "gemini_mult": 1.2
           },
           "WAIT FOR THE END...": {
-            "weight": 1.0,
+            "weight": 0.85,
             "n": 0,
             "mean_score": null,
-            "z": null
+            "z": null,
+            "gemini_mult": 0.85
           }
         },
         "titles": {
           "GTA 6 WHAT?! HOW DID HE DO THAT?! 😱🔥 #shorts": {
-            "weight": 1.0,
+            "weight": 1.1,
             "n": 0,
             "mean_score": null,
-            "z": null
+            "z": null,
+            "gemini_mult": 1.1
           },
           "GTA 6 NO WAY THIS HAPPENED LIVE 🤯🔥 #shorts": {
-            "weight": 1.0,
-            "n": 0,
-            "mean_score": null,
-            "z": null
+            "weight": 1.348,
+            "n": 1,
+            "mean_score": 57.5,
+            "z": 0.437,
+            "gemini_mult": 1.25
           },
           "GTA 6 CHAT WENT INSANE AT THIS MOMENT 💀🔥 #shorts": {
-            "weight": 1.0,
+            "weight": 1.15,
             "n": 0,
             "mean_score": null,
-            "z": null
+            "z": null,
+            "gemini_mult": 1.15
           },
           "GTA 6 WAIT FOR THE ENDING 😳🔥 #shorts": {
-            "weight": 1.0,
+            "weight": 0.9,
             "n": 0,
             "mean_score": null,
-            "z": null
+            "z": null,
+            "gemini_mult": 0.9
           }
         }
       },
       "recommended": {
-        "clip_sec": 50.5,
-        "spike_mult": 3.0,
-        "topics": [],
-        "avoid_patterns": [],
-        "new_hook_ideas": [],
-        "new_title_ideas": []
+        "clip_sec": 50.4,
+        "spike_mult": 2.17,
+        "topics": [
+          "Автоматизация рутины (PDF, таблицы, отчеты)",
+          "ИИ-инструменты для гейминга и GTA 6",
+          "Технологические кейсы брендов (Tesla, Apple)"
+        ],
+        "avoid_patterns": [
+          "Абстрактные нравоучения ('почему ты не зарабатываешь')",
+          "Отсутствие наглядного результата в первые 3 секунды",
+          "Короткие ролики до 40 секунд без динамичного сюжета"
+        ],
+        "new_hook_ideas": [
+          "THIS AI SAVED 10 HOURS!",
+          "TESLA AI SECRET EXPOSED",
+          "GTA 6 AI BOT AUTOMATION"
+        ],
+        "new_title_ideas": [
+          "Как 1 ИИ-бот выполняет работу отдела за 30 секунд 🤖⚡ #shorts",
+          "ИИ в GTA 6: как нейросеть создала бота для стримов 🎮🔥 #shorts",
+          "Секрет автопилота Tesla: внедряем ИИ в процессы 🚗💡 #shorts"
+        ]
       },
-      "insights": [],
-      "top_videos": [
-        {
-          "title": "Скрестил Mac 8GB и iPhone в один AI-сервер за 0₽ 🤖📱 #shorts",
-          "source": "other",
-          "duration_sec": 71.0,
-          "viral_score": 69.5,
-          "views": 12,
-          "averageViewPercentage": 58.81000000000001,
-          "engagedViews": 5,
-          "subscribersGained": 0,
-          "shares": 1,
-          "likes": 1,
-          "comments": 0,
-          "id": "WndsjO7RjVY"
-        },
-        {
-          "title": "Он обернулся к маме… а там ОН САМ 😱 | Часть 2 #shorts",
-          "source": "other",
-          "duration_sec": 48.0,
-          "viral_score": 64.75,
-          "views": 10,
-          "averageViewPercentage": 49.86,
-          "engagedViews": 7,
-          "subscribersGained": 0,
-          "shares": 0,
-          "likes": 2,
-          "comments": 3,
-          "id": "VuQk8XtsODw"
-        },
-        {
-          "title": "1 человек + 3 AI-агента против студии на 20 сотрудников 🤖⚡ #shorts",
-          "source": "other",
-          "duration_sec": 62.0,
-          "viral_score": 62.75,
-          "views": 212,
-          "averageViewPercentage": 36.82,
-          "engagedViews": 140,
-          "subscribersGained": 0,
-          "shares": 0,
-          "likes": 5,
-          "comments": 0,
-          "id": "EAVzEB7BBcU"
-        }
+      "insights": [
+        "Ролики с хронометражем 48-55 секунд показали значительно больший Viral Score и уровень досмотров (48-54%), чем видео на 38-45 секунд.",
+        "Конкретные практические кейсы и актуальные хайп-триггеры (GTA 6, Tesla, обработка PDF) привлекают больше просмотров и вовлеченной аудитории, чем абстрактные вопросы про заработок.",
+        "Худшие ролики страдают от низкой удерживаемости (32-44%) из-за назидательной подачи или слабого визуального доказательства пользы в первые секунды."
       ],
-      "bottom_videos": [
-        {
-          "title": "Gemini Sees The Future — 100% Autonomous AI Video Pipeline #shorts",
-          "source": "other",
-          "duration_sec": 33.0,
-          "viral_score": 37.75,
-          "views": 18,
-          "averageViewPercentage": 26.8,
-          "engagedViews": 6,
-          "subscribersGained": 0,
-          "shares": 0,
-          "likes": 1,
-          "comments": 0,
-          "id": "armPh8aB3Qo"
-        },
-        {
-          "title": "1 AI-агент = $1,000/нед в 2026? 🤖💸 #shorts",
-          "source": "other",
-          "duration_sec": 40.0,
-          "viral_score": 25.25,
-          "views": 4,
-          "averageViewPercentage": 24.9,
-          "engagedViews": 1,
-          "subscribersGained": 0,
-          "shares": 0,
-          "likes": 1,
-          "comments": 0,
-          "id": "R_nDr_CfigI"
-        },
+      "top_videos": [
         {
           "title": "ИИ-бот для нарезки стримов GTA 6 за 40 секунд 🤖🔥 #shorts",
           "source": "other",
           "duration_sec": 55.0,
-          "viral_score": 16.75,
-          "views": 1,
-          "averageViewPercentage": 0,
-          "engagedViews": 0,
+          "viral_score": 77.5,
+          "views": 735,
+          "averageViewPercentage": 48.3,
+          "engagedViews": 495,
+          "subscribersGained": 1,
+          "shares": 2,
+          "likes": 7,
+          "comments": 3,
+          "id": "AH_6rwDcjUQ"
+        },
+        {
+          "title": "Как думает автопилот Tesla — и как поставить такой в бизнес 🚗⚡ #shorts",
+          "source": "other",
+          "duration_sec": 51.0,
+          "viral_score": 68.5,
+          "views": 800,
+          "averageViewPercentage": 50.82,
+          "engagedViews": 469,
+          "subscribersGained": 3,
+          "shares": 0,
+          "likes": 16,
+          "comments": 1,
+          "id": "f8flIWij-EI"
+        },
+        {
+          "title": "02:14 ночи: как 1 бот заменяет час ручной работы с PDF 📄⚡ #shorts",
+          "source": "other",
+          "duration_sec": 48.0,
+          "viral_score": 62.5,
+          "views": 633,
+          "averageViewPercentage": 54.26,
+          "engagedViews": 388,
           "subscribersGained": 0,
           "shares": 0,
-          "likes": 0,
+          "likes": 5,
           "comments": 0,
-          "id": "AH_6rwDcjUQ"
+          "id": "Ca_g4gBmPr4"
+        }
+      ],
+      "bottom_videos": [
+        {
+          "title": "А знаешь, почему ты не можешь зарабатывать с ИИ? 📉🤖 #shorts",
+          "source": "other",
+          "duration_sec": 45.0,
+          "viral_score": 31.5,
+          "views": 285,
+          "averageViewPercentage": 44.53,
+          "engagedViews": 142,
+          "subscribersGained": 0,
+          "shares": 0,
+          "likes": 5,
+          "comments": 1,
+          "id": "WP4UbAahg3Y"
+        },
+        {
+          "title": "ИИ-охотник за клиентами за 1 вечер 📐🎯 #shorts",
+          "source": "other",
+          "duration_sec": 45.0,
+          "viral_score": 31.0,
+          "views": 278,
+          "averageViewPercentage": 33.76,
+          "engagedViews": 134,
+          "subscribersGained": 2,
+          "shares": 0,
+          "likes": 5,
+          "comments": 0,
+          "id": "00tqaq-Nwbs"
+        },
+        {
+          "title": "€3,000 за 1 ИИ-бота: реальный кейс в Австрии 🇦🇹💼 #shorts",
+          "source": "other",
+          "duration_sec": 38.0,
+          "viral_score": 17.5,
+          "views": 62,
+          "averageViewPercentage": 32,
+          "engagedViews": 34,
+          "subscribersGained": 0,
+          "shares": 0,
+          "likes": 3,
+          "comments": 0,
+          "id": "7kU6P2qxfKc"
         }
       ]
     },
     "token_channel2.pickle": {
-      "updated_at": "2026-11-19T12:55:12+00:00",
-      "channel_title": "Make It Easy Ai",
+      "updated_at": "2026-11-23T11:58:05+00:00",
+      "channel_title": "NightMode",
       "data_source": "analytics",
-      "videos_analyzed": 11,
-      "runs": 1,
+      "videos_analyzed": 3,
+      "runs": 2,
       "weights": {
         "cover_hooks": {
-          "GTA 6 WHAT?! HOW?!": 1.0,
-          "HOW DID HE DO THAT?!": 1.0,
-          "NO WAY THIS HAPPENED!": 1.0,
-          "WAIT FOR THE END...": 1.0
+          "GTA 6 WHAT?! HOW?!": 1.15,
+          "HOW DID HE DO THAT?!": 1.1,
+          "NO WAY THIS HAPPENED!": 0.75,
+          "WAIT FOR THE END...": 0.85
         },
         "titles": {
-          "GTA 6 WHAT?! HOW DID HE DO THAT?! 😱🔥 #shorts": 1.0,
-          "GTA 6 NO WAY THIS HAPPENED LIVE 🤯🔥 #shorts": 1.0,
-          "GTA 6 CHAT WENT INSANE AT THIS MOMENT 💀🔥 #shorts": 1.0,
-          "GTA 6 WAIT FOR THE ENDING 😳🔥 #shorts": 1.0
+          "GTA 6 WHAT?! HOW DID HE DO THAT?! 😱🔥 #shorts": 1.1,
+          "GTA 6 NO WAY THIS HAPPENED LIVE 🤯🔥 #shorts": 0.5783,
+          "GTA 6 CHAT WENT INSANE AT THIS MOMENT 💀🔥 #shorts": 1.25,
+          "GTA 6 WAIT FOR THE ENDING 😳🔥 #shorts": 0.9
         }
       },
       "arm_stats": {
         "cover_hooks": {
           "GTA 6 WHAT?! HOW?!": {
-            "weight": 1.0,
+            "weight": 1.15,
             "n": 0,
             "mean_score": null,
-            "z": null
+            "z": null,
+            "gemini_mult": 1.15
+          },
+          "HOW DID HE DO THAT?!": {
+            "weight": 1.1,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 1.1
+          },
+          "NO WAY THIS HAPPENED!": {
+            "weight": 0.75,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 0.75
+          },
+          "WAIT FOR THE END...": {
+            "weight": 0.85,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 0.85
+          }
+        },
+        "titles": {
+          "GTA 6 WHAT?! HOW DID HE DO THAT?! 😱🔥 #shorts": {
+            "weight": 1.1,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 1.1
+          },
+          "GTA 6 NO WAY THIS HAPPENED LIVE 🤯🔥 #shorts": {
+            "weight": 0.5783,
+            "n": 1,
+            "mean_score": 23.75,
+            "z": -1.281,
+            "gemini_mult": 0.65
+          },
+          "GTA 6 CHAT WENT INSANE AT THIS MOMENT 💀🔥 #shorts": {
+            "weight": 1.25,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 1.25
+          },
+          "GTA 6 WAIT FOR THE ENDING 😳🔥 #shorts": {
+            "weight": 0.9,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 0.9
+          }
+        }
+      },
+      "recommended": {
+        "clip_sec": 37.3,
+        "spike_mult": 6.0,
+        "topics": [
+          "Спонтанные и смешные фаилы в GTA 6 LIVE",
+          "Безумная реакция чата стрима на игровые моменты",
+          "Необъяснимые баги и глитчи GTA 6"
+        ],
+        "avoid_patterns": [
+          "Шаблонные кликбейтные фразы в заголовках ('NO WAY THIS HAPPENED')",
+          "Затянутое вступление без активного действия в первые 2 секунды",
+          "Хронометраж более 35 секунд при низкой плотности событий"
+        ],
+        "new_hook_ideas": [
+          "WHAT IS HAPPENING?!",
+          "CHAT GOES CRAZY!",
+          "GTA 6 LIVE UNHINGED",
+          "LOOK AT THIS GLITCH!"
+        ],
+        "new_title_ideas": [
+          "GTA 6 LIVE MOMENT THAT LEFT US SPEECHLESS 😱🔥 #shorts",
+          "GTA 6 CHAT REACTS TO THIS INSANE GLITCH 💀🔥 #shorts",
+          "WHAT DID WE JUST WITNESS IN GTA 6 LIVE?! 😳🔥 #shorts"
+        ]
+      },
+      "insights": [
+        "Топовый ролик превосходит худший по удержанию (52.21% против 39.69%) и конверсии в вовлеченные просмотры (61.5% против 32.9%).",
+        "Заголовок с естественной реакцией стримера ('I'm going to go. What's happening?') привлекает и удерживает аудиторию лучше, чем заезженный кликбейт ('NO WAY THIS HAPPENED').",
+        "Длительность 41 сек при удержании ~50% ограничивает потенциал Viral Score; оптимизация хронометража повысит досмотры."
+      ],
+      "top_videos": [
+        {
+          "title": "GTA 6 LIVE 🔥 I'm going to go. What's happening? Hang on. #shorts",
+          "source": "live_clip",
+          "clip_title": "GTA 6 LIVE 🔥 I'm going to go. What's happening? Hang on. #shorts",
+          "duration_sec": 41.0,
+          "viral_score": 73.75,
+          "views": 1246,
+          "averageViewPercentage": 52.21,
+          "engagedViews": 766,
+          "subscribersGained": 0,
+          "shares": 0,
+          "likes": 10,
+          "comments": 0,
+          "spike_ratio": 9.41,
+          "id": "BSLYyAnBlp8"
+        }
+      ],
+      "bottom_videos": [
+        {
+          "title": "GTA 6 NO WAY THIS HAPPENED LIVE 🤯🔥 (We're so gonna die trying) #shorts",
+          "source": "live_clip",
+          "clip_title": "GTA 6 NO WAY THIS HAPPENED LIVE 🤯🔥 #shorts",
+          "duration_sec": 41.0,
+          "viral_score": 23.75,
+          "views": 756,
+          "averageViewPercentage": 39.69,
+          "engagedViews": 249,
+          "subscribersGained": 1,
+          "shares": 0,
+          "likes": 6,
+          "comments": 0,
+          "spike_ratio": 7.83,
+          "id": "Fj0hRwhqIyY"
+        }
+      ]
+    },
+    "token_en.pickle": {
+      "updated_at": "2026-11-23T11:58:12+00:00",
+      "channel_title": "MakeItEasyAi",
+      "data_source": "analytics",
+      "videos_analyzed": 3,
+      "runs": 1,
+      "weights": {
+        "cover_hooks": {
+          "GTA 6 WHAT?! HOW?!": 1.1,
+          "HOW DID HE DO THAT?!": 1.0,
+          "NO WAY THIS HAPPENED!": 0.9,
+          "WAIT FOR THE END...": 0.8
+        },
+        "titles": {
+          "GTA 6 WHAT?! HOW DID HE DO THAT?! 😱🔥 #shorts": 1.1,
+          "GTA 6 NO WAY THIS HAPPENED LIVE 🤯🔥 #shorts": 1.0,
+          "GTA 6 CHAT WENT INSANE AT THIS MOMENT 💀🔥 #shorts": 0.95,
+          "GTA 6 WAIT FOR THE ENDING 😳🔥 #shorts": 0.85
+        }
+      },
+      "arm_stats": {
+        "cover_hooks": {
+          "GTA 6 WHAT?! HOW?!": {
+            "weight": 1.1,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 1.1
           },
           "HOW DID HE DO THAT?!": {
             "weight": 1.0,
             "n": 0,
             "mean_score": null,
-            "z": null
+            "z": null,
+            "gemini_mult": 1.0
           },
           "NO WAY THIS HAPPENED!": {
-            "weight": 1.0,
+            "weight": 0.9,
             "n": 0,
             "mean_score": null,
-            "z": null
+            "z": null,
+            "gemini_mult": 0.9
           },
           "WAIT FOR THE END...": {
-            "weight": 1.0,
+            "weight": 0.8,
             "n": 0,
             "mean_score": null,
-            "z": null
+            "z": null,
+            "gemini_mult": 0.8
           }
         },
         "titles": {
           "GTA 6 WHAT?! HOW DID HE DO THAT?! 😱🔥 #shorts": {
-            "weight": 1.0,
+            "weight": 1.1,
             "n": 0,
             "mean_score": null,
-            "z": null
+            "z": null,
+            "gemini_mult": 1.1
           },
           "GTA 6 NO WAY THIS HAPPENED LIVE 🤯🔥 #shorts": {
             "weight": 1.0,
             "n": 0,
             "mean_score": null,
-            "z": null
+            "z": null,
+            "gemini_mult": 1.0
           },
           "GTA 6 CHAT WENT INSANE AT THIS MOMENT 💀🔥 #shorts": {
-            "weight": 1.0,
+            "weight": 0.95,
             "n": 0,
             "mean_score": null,
-            "z": null
+            "z": null,
+            "gemini_mult": 0.95
           },
           "GTA 6 WAIT FOR THE ENDING 😳🔥 #shorts": {
-            "weight": 1.0,
+            "weight": 0.85,
             "n": 0,
             "mean_score": null,
-            "z": null
+            "z": null,
+            "gemini_mult": 0.85
           }
         }
       },
       "recommended": {
-        "clip_sec": 46.2,
-        "spike_mult": 3.0,
-        "topics": [],
-        "avoid_patterns": [],
-        "new_hook_ideas": [],
-        "new_title_ideas": []
+        "clip_sec": 29.9,
+        "spike_mult": 2.2,
+        "topics": [
+          "Автоматизация задач с помощью ИИ в 1 клик",
+          "Пошаговые кейсы 0 ошибок с AI агентами",
+          "Создание персональной AI системы управления"
+        ],
+        "avoid_patterns": [
+          "Длинные вступления и хронометраж более 30 секунд без динамики",
+          "Размытый сторителлинг без демонстрации моментального результата"
+        ],
+        "new_hook_ideas": [
+          "100 AI TASKS AT ONCE!",
+          "ZERO ERRORS AI SYSTEM!",
+          "AUTOMATE EVERYTHING NOW!"
+        ],
+        "new_title_ideas": [
+          "How to Run 100 AI Tasks at Once with 0 Errors 🛫📡 #shorts",
+          "Build Your Own AI Control Tower in 20 Seconds 🤖🔥 #shorts"
+        ]
       },
-      "insights": [],
+      "insights": [
+        "Ролики меньшей длительности (29 сек против 38 сек) показывают существенно более высокий процент досмотра (45.38% против 19.45%) и Viral Score (66.25 против 32.5).",
+        "Четкое обещание конкретной пользы и цифры в заголовке ('100 AI tasks at once, 0 errors') удерживают внимание лучше, чем абстрактный сторителлинг про учебу и MacBook."
+      ],
       "top_videos": [
         {
-          "title": "Скрестил Mac 8GB и iPhone в один AI-сервер за 0₽ 🤖📱 #shorts",
+          "title": "100 AI tasks at once, 0 errors: Your Personal Control Tower 🛫📡 #shorts",
           "source": "other",
-          "duration_sec": 71.0,
-          "viral_score": 69.5,
-          "views": 12,
-          "averageViewPercentage": 58.81000000000001,
-          "engagedViews": 5,
-          "subscribersGained": 0,
-          "shares": 1,
-          "likes": 1,
-          "comments": 0,
-          "id": "WndsjO7RjVY"
-        },
-        {
-          "title": "Он обернулся к маме… а там ОН САМ 😱 | Часть 2 #shorts",
-          "source": "other",
-          "duration_sec": 48.0,
-          "viral_score": 64.75,
-          "views": 10,
-          "averageViewPercentage": 49.86,
-          "engagedViews": 7,
-          "subscribersGained": 0,
-          "shares": 0,
-          "likes": 2,
-          "comments": 3,
-          "id": "VuQk8XtsODw"
-        },
-        {
-          "title": "1 человек + 3 AI-агента против студии на 20 сотрудников 🤖⚡ #shorts",
-          "source": "other",
-          "duration_sec": 62.0,
-          "viral_score": 62.75,
-          "views": 212,
-          "averageViewPercentage": 36.82,
-          "engagedViews": 140,
-          "subscribersGained": 0,
-          "shares": 0,
-          "likes": 5,
-          "comments": 0,
-          "id": "EAVzEB7BBcU"
-        }
-      ],
-      "bottom_videos": [
-        {
-          "title": "Gemini Sees The Future — 100% Autonomous AI Video Pipeline #shorts",
-          "source": "other",
-          "duration_sec": 33.0,
-          "viral_score": 37.75,
-          "views": 18,
-          "averageViewPercentage": 26.8,
-          "engagedViews": 6,
-          "subscribersGained": 0,
-          "shares": 0,
-          "likes": 1,
-          "comments": 0,
-          "id": "armPh8aB3Qo"
-        },
-        {
-          "title": "1 AI-агент = $1,000/нед в 2026? 🤖💸 #shorts",
-          "source": "other",
-          "duration_sec": 40.0,
-          "viral_score": 25.25,
-          "views": 4,
-          "averageViewPercentage": 24.9,
-          "engagedViews": 1,
-          "subscribersGained": 0,
-          "shares": 0,
-          "likes": 1,
-          "comments": 0,
-          "id": "R_nDr_CfigI"
-        },
-        {
-          "title": "ИИ-бот для нарезки стримов GTA 6 за 40 секунд 🤖🔥 #shorts",
-          "source": "other",
-          "duration_sec": 55.0,
-          "viral_score": 16.75,
+          "duration_sec": 29.0,
+          "viral_score": 66.25,
           "views": 1,
-          "averageViewPercentage": 0,
-          "engagedViews": 0,
+          "averageViewPercentage": 45.38,
+          "engagedViews": 1,
           "subscribersGained": 0,
           "shares": 0,
           "likes": 0,
           "comments": 0,
-          "id": "AH_6rwDcjUQ"
+          "id": "i2ag7uBh5KA"
+        }
+      ],
+      "bottom_videos": [
+        {
+          "title": "My MacBook runs 4 YouTube channels while I am in class 🎓🔥 #shorts",
+          "source": "other",
+          "duration_sec": 38.0,
+          "viral_score": 32.5,
+          "views": 3,
+          "averageViewPercentage": 19.45,
+          "engagedViews": 1,
+          "subscribersGained": 0,
+          "shares": 0,
+          "likes": 0,
+          "comments": 0,
+          "id": "7q4TdMlVC8k"
+        }
+      ]
+    },
+    "token_de.pickle": {
+      "updated_at": "2026-11-23T11:58:24+00:00",
+      "channel_title": "MakeItEasyAi",
+      "data_source": "analytics",
+      "videos_analyzed": 3,
+      "runs": 1,
+      "weights": {
+        "cover_hooks": {
+          "GTA 6 WHAT?! HOW?!": 0.9,
+          "HOW DID HE DO THAT?!": 0.95,
+          "NO WAY THIS HAPPENED!": 1.1,
+          "WAIT FOR THE END...": 0.8
+        },
+        "titles": {
+          "GTA 6 WHAT?! HOW DID HE DO THAT?! 😱🔥 #shorts": 0.9,
+          "GTA 6 NO WAY THIS HAPPENED LIVE 🤯🔥 #shorts": 1.1,
+          "GTA 6 CHAT WENT INSANE AT THIS MOMENT 💀🔥 #shorts": 1.05,
+          "GTA 6 WAIT FOR THE ENDING 😳🔥 #shorts": 0.85
+        }
+      },
+      "arm_stats": {
+        "cover_hooks": {
+          "GTA 6 WHAT?! HOW?!": {
+            "weight": 0.9,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 0.9
+          },
+          "HOW DID HE DO THAT?!": {
+            "weight": 0.95,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 0.95
+          },
+          "NO WAY THIS HAPPENED!": {
+            "weight": 1.1,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 1.1
+          },
+          "WAIT FOR THE END...": {
+            "weight": 0.8,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 0.8
+          }
+        },
+        "titles": {
+          "GTA 6 WHAT?! HOW DID HE DO THAT?! 😱🔥 #shorts": {
+            "weight": 0.9,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 0.9
+          },
+          "GTA 6 NO WAY THIS HAPPENED LIVE 🤯🔥 #shorts": {
+            "weight": 1.1,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 1.1
+          },
+          "GTA 6 CHAT WENT INSANE AT THIS MOMENT 💀🔥 #shorts": {
+            "weight": 1.05,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 1.05
+          },
+          "GTA 6 WAIT FOR THE ENDING 😳🔥 #shorts": {
+            "weight": 0.85,
+            "n": 0,
+            "mean_score": null,
+            "z": null,
+            "gemini_mult": 0.85
+          }
+        }
+      },
+      "recommended": {
+        "clip_sec": 39.2,
+        "spike_mult": 2.17,
+        "topics": [
+          "Реальные кейсы продажи ИИ-ботов",
+          "Монетизация ИИ и ценники на автоматизацию",
+          "Разбор пошаговых сценариев для бизнеса"
+        ],
+        "avoid_patterns": [
+          "Абстрактные темы про учебу и бытовое использование без понятного финансового или практического результата",
+          "Слишком размытые заголовки без ключевой цифры или конкретной пользы"
+        ],
+        "new_hook_ideas": [
+          "€3,000 FOR AN AI BOT?!",
+          "REAL AI CLIENT CASE!",
+          "HOW TO SELL AI BOTS!",
+          "THIS AI MADE €3,000!"
+        ],
+        "new_title_ideas": [
+          "How This AI Bot Sold For €3,000 (Real Client Case) 💼🤖 #shorts",
+          "How To Charge €3,000 For Simple AI Automations 🚀💰 #shorts",
+          "Real AI Agency Case Study: €3k Bot Breakdown 🇦🇹💼 #shorts"
+        ]
+      },
+      "insights": [
+        "Конкретные бизнес-кейсы с реальными цифрами (напр. €3.000 за KI-Bot) показывают экстремально высокое удержание (92.34%), в отличие от абстрактных историй про учебу/MacBook (26.39%).",
+        "Длина ролика 40 секунд с фокусировкой на практической пользе и монетизации ИИ удерживает аудиторию почти полностью."
+      ],
+      "top_videos": [
+        {
+          "title": "€3.000 für einen KI-Bot: Echter Case aus Österreich 🇦🇹💼 #shorts",
+          "source": "other",
+          "duration_sec": 40.0,
+          "viral_score": 55.0,
+          "views": 6,
+          "averageViewPercentage": 92.34,
+          "engagedViews": 1,
+          "subscribersGained": 0,
+          "shares": 0,
+          "likes": 0,
+          "comments": 0,
+          "id": "pxJlQEGx3wE"
+        }
+      ],
+      "bottom_videos": [
+        {
+          "title": "Mein MacBook führt 4 YouTube-Kanäle in der Uni-Vorlesung 🎓⚡ #shorts",
+          "source": "other",
+          "duration_sec": 36.0,
+          "viral_score": 42.5,
+          "views": 16,
+          "averageViewPercentage": 26.39,
+          "engagedViews": 3,
+          "subscribersGained": 0,
+          "shares": 0,
+          "likes": 1,
+          "comments": 0,
+          "id": "QkhCWAO1_8g"
         }
       ]
     }
   },
-  "updated_at": "2026-11-19T15:30:56+00:00",
+  "updated_at": "2026-11-23T11:58:24+00:00",
   "global": {
     "weights": {
       "cover_hooks": {
-        "GTA 6 WHAT?! HOW?!": 1.0,
-        "HOW DID HE DO THAT?!": 1.0,
-        "NO WAY THIS HAPPENED!": 1.0,
-        "WAIT FOR THE END...": 1.0
+        "GTA 6 WHAT?! HOW?!": 1.0697,
+        "HOW DID HE DO THAT?!": 1.0235,
+        "NO WAY THIS HAPPENED!": 0.9901,
+        "WAIT FOR THE END...": 0.8246
       },
       "titles": {
-        "GTA 6 WHAT?! HOW DID HE DO THAT?! 😱🔥 #shorts": 1.0,
-        "GTA 6 NO WAY THIS HAPPENED LIVE 🤯🔥 #shorts": 1.0,
-        "GTA 6 CHAT WENT INSANE AT THIS MOMENT 💀🔥 #shorts": 1.0,
-        "GTA 6 WAIT FOR THE ENDING 😳🔥 #shorts": 1.0
+        "GTA 6 WHAT?! HOW DID HE DO THAT?! 😱🔥 #shorts": 1.0462,
+        "GTA 6 NO WAY THIS HAPPENED LIVE 🤯🔥 #shorts": 0.9623,
+        "GTA 6 CHAT WENT INSANE AT THIS MOMENT 💀🔥 #shorts": 1.0943,
+        "GTA 6 WAIT FOR THE ENDING 😳🔥 #shorts": 0.8746
       }
     }
   }
