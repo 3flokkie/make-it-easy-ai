@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated YouTube Comment Responder for Make It Easy AI.
+Automated YouTube Comment Responder for Make It Easy AI (RU / EN / DE).
 Polls recent videos, detects unanswered top-level comments, and replies
 with helpful keyword-matched schemes (or Gemini-generated short replies).
 """
@@ -49,38 +49,53 @@ def save_replied(ids: set[str]) -> None:
     REPLIED_LOG.write_text(json.dumps(sorted(ids), indent=2), encoding="utf-8")
 
 
-def generate_smart_reply(comment_text: str, video_title: str) -> str:
+def generate_smart_reply(comment_text: str, video_title: str, lang: str = "ru") -> str:
     low = comment_text.lower()
-    for kw, ans in KEYWORD_REPLIES.items():
-        if kw in low:
-            return ans
+    if lang == "ru":
+        for kw, ans in KEYWORD_REPLIES.items():
+            if kw in low:
+                return ans
+
+    lang_map = {"ru": "Russian", "en": "English", "de": "German"}
+    target_lang = lang_map.get(lang, "English")
 
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if api_key:
         try:
             client = genai.Client(api_key=api_key)
             prompt = (
-                f"Ты автор YouTube-канала Make It Easy AI. Зритель оставил комментарий под роликом «{video_title}»:\n"
+                f"You are the creator of the Make It Easy AI YouTube channel. A viewer commented on «{video_title}»:\n"
                 f"«{comment_text}»\n"
-                "Напиши короткий, дружелюбный, живой ответ на русском (1-2 предложения, без воды и официоза). "
-                "Если это шутка или критика — отшутись по-доброму и поблагодари за активность."
+                f"Write a short, friendly, natural reply in {target_lang} (1-2 sentences, conversational, no corporate fluff). "
+                "If it's a joke or criticism, reply playfully and thank them for engaging."
             )
-            res = client.models.generate_content(model="gemini-3.5-flash", contents=prompt)
-            if res.text:
-                return res.text.strip()[:450]
+            for mdl in ("gemini-3.8-flash", "gemini-3.5-flash"):
+                try:
+                    res = client.models.generate_content(model=mdl, contents=prompt)
+                    if res.text:
+                        return res.text.strip()[:450]
+                except Exception:
+                    continue
         except Exception:
             pass
-    return "Спасибо за коммент! Если интересна конкретная схема — напиши кодовое слово из ролика, сразу скину 🔥"
+
+    defaults = {
+        "ru": "Спасибо за коммент! Если интересна конкретная схема — пиши, разберём 🔥",
+        "en": "Thanks for the comment! Let me know what AI breakdown you want to see next 🔥",
+        "de": "Danke für deinen Kommentar! Schreib gerne, welches KI-Thema wir als Nächstes zerlegen sollen 🔥",
+    }
+    return defaults.get(lang, defaults["en"])
 
 
-def process_channel(token_name: str, my_handle: str, is_gaming_channel: bool = False) -> int:
+def process_channel(token_name: str, lang: str) -> int:
     try:
         yt = get_authenticated_service(token_name)
-        ch = yt.channels().list(part="contentDetails", mine=True).execute()
+        ch = yt.channels().list(part="snippet,contentDetails", mine=True).execute()
     except Exception as e:
         print(f"⚠️ Skip {token_name}: {e}")
         return 0
 
+    my_channel_id = ch["items"][0]["id"]
     uploads_id = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     vids = yt.playlistItems().list(part="snippet", playlistId=uploads_id, maxResults=15).execute()
 
@@ -105,27 +120,13 @@ def process_channel(token_name: str, my_handle: str, is_gaming_channel: bool = F
             if item["snippet"].get("totalReplyCount", 0) > 0:
                 replied.add(cid)
                 continue
-            if top.get("authorDisplayName") == my_handle:
+            author_cid = (top.get("authorChannelId") or {}).get("value")
+            if author_cid == my_channel_id:
                 replied.add(cid)
                 continue
 
             text_in = top.get("textDisplay", "")
-            if is_gaming_channel:
-                api_key = os.getenv("GEMINI_API_KEY", "").strip()
-                reply_text = "Insane moment! 🔥 Subscribe for non-stop GTA 6 live highlights!"
-                if api_key:
-                    try:
-                        client = genai.Client(api_key=api_key)
-                        r = client.models.generate_content(
-                            model="gemini-3.5-flash",
-                            contents=f"Reply shortly (1 friendly sentence, matching the comment's language) to this YouTube Shorts comment on '{title}': «{text_in}»",
-                        )
-                        if r.text:
-                            reply_text = r.text.strip()[:300]
-                    except Exception:
-                        pass
-            else:
-                reply_text = generate_smart_reply(text_in, title)
+            reply_text = generate_smart_reply(text_in, title, lang=lang)
 
             try:
                 yt.comments().insert(
@@ -146,8 +147,9 @@ def process_channel(token_name: str, my_handle: str, is_gaming_channel: bool = F
 
 def main() -> None:
     total = 0
-    total += process_channel("token.pickle", "@MakeItEasy-ai26", is_gaming_channel=False)
-    total += process_channel("token_channel2.pickle", "@NightMode", is_gaming_channel=True)
+    total += process_channel("token.pickle", lang="ru")
+    total += process_channel("token_en.pickle", lang="en")
+    total += process_channel("token_de.pickle", lang="de")
     print(f"Done. Total new replies sent: {total}")
 
 
