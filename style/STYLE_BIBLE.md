@@ -26,6 +26,12 @@ References: `~/Downloads/v26044gc0000dc1kg1vog65hhnrgjtog.MP4` (space station), 
 - Characters flat 2D: simple round white face, small features, thin limbs; the world around them is volumetric with real light (lamps, moon, windows), depth and texture.
 - No fades to black between scenes.
 
+## Colour harmony (measured on 6 references)
+- Character accent (clothes) vs world hue: 113–153° apart in 4 of 6 references (near-complementary), ~40° in 2 (warm lab, green field).
+- Rule: clothes ≈ world hue + 150° (or +210°), saturated (S≈0.7, L≈0.5); pants dark and desaturated. Tool: `scripts/style/palette.py <world.png>`.
+- The character is lit by the scene: tint by the world light, rim on the side of the key light, cast shadow on the floor (FlatGuy `light`).
+- Worlds are generated FOR the characters: eye-level camera, straight horizon ~45 %, empty floor in the lower half.
+
 ## Voice
 - Gemini TTS **Charon**, whole script in ONE call (per-line synthesis sounds robotic). Word timings via faster-whisper. Say «нейросеть» instead of «ИИ» in voiced text. Master −14 LUFS.
 
