@@ -109,6 +109,36 @@ for sh in src["shots"]:
     if isinstance(f, str) and f.startswith("@"):
         m = re.match(r"^@(.*?)([+-]\d+(?:\.\d+)?)?$", f); cursor = find(m.group(1), cursor)
     shots.append(resolve(sh, cursor))
+# 2b'. pacing (producer 18.12: «a new picture every 3–6 s»): long shots are cut at sentence starts into
+#      alternating framings of the same set (punch-in / slide), unless they carry timed inserts or numeric moves
+def wt(v):
+    if isinstance(v, (int, float)): return None
+    m = re.match(r"w:(\d+)([+-][\d.]+)?", v); return words[int(m.group(1))]["start"] + float(m.group(2) or 0)
+mx = src.get("max_shot")
+if mx:
+    out = []
+    for i, sh in enumerate(shots):
+        t0 = wt(sh["from"]); b = wt(shots[i + 1]["from"]) if i + 1 < len(shots) else words[-1]["end"] + src.get("tail", 2)
+        timed = [q for q in sh.get("inserts", []) if q.get("kind") not in ("label", "tracker")]
+        moves = any(isinstance(k.get("at"), (int, float)) and k.get("at") for ac in sh.get("actors", []) for k in ac.get("move", []))
+        if t0 is None or b is None or b - t0 <= mx * 1.4 or timed or moves or sh.get("nosplit") or "to" in sh:
+            out.append(sh); continue
+        cuts, last = [], t0
+        for k, w in enumerate(words):
+            if w["start"] <= last + mx * 0.75 or w["start"] >= b - mx * 0.6: continue
+            prev = words[k - 1]["word"] if k else ""
+            if re.search(r"[.!?:;,…\"“]$", prev) or w["start"] - last >= mx * 1.3:
+                cuts.append(k); last = w["start"]
+        base = sh.get("cam", {}); z = base.get("z", [1, 1]); x = base.get("x", [0, 0]); y = base.get("y", [0, 0])
+        out.append(sh)
+        for n, k in enumerate(cuts):
+            v = dict(sh); v["from"] = f"w:{k}"; v["note"] = f"{sh.get('note', '')} /{n + 1}"
+            v["inserts"] = [q for q in sh.get("inserts", []) if q.get("kind") == "label" and False]
+            f = 1.28 if n % 2 == 0 else 1.1; dx = (70 if n % 3 == 0 else -70)
+            v["cam"] = {**base, "z": [z[0] * f, z[-1] * f * 1.02], "x": [x[0] + dx, x[-1] + dx * 1.3], "y": [y[0] - 30, y[-1] - 30]}
+            out.append(v)
+    print(f"▶ pacing: {len(shots)} → {len(out)} shots (max_shot {mx} s)"); shots = out
+
 story = {**src, "shots": shots, "voice": rel(voice_f), "words": rel(words_f), "cues": rel(cues_f),
          "sfx": resolve(src.get("sfx", []), 0), "music": resolve(src.get("music", []), 0)}
 (cd / "story.json").write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -122,14 +152,17 @@ if a.stills:
     meta = json.loads((cd / "meta.json").read_text()); head = src.get("head", 0)
     t = lambda v: (v if isinstance(v, (int, float)) else words[int(re.match(r"w:(\d+)", v).group(1))]["start"] + float((re.search(r"([+-][\d.]+)$", v) or [0, 0])[1])) + head
     sdir = cd / "stills"; sdir.mkdir(exist_ok=True)
+    fresh = max(f.stat().st_mtime for f in [cd / "story.src.json", cd / "words.json", *(VE / "src/flat").glob("*.tsx")])   # older stills are stale
+    for old in sdir.glob("s??.png"):
+        if int(old.stem[1:]) >= len(shots): old.unlink()          # left over from a longer cut
     end = head + max(meta["duration"], words[-1]["end"]) + src.get("tail", 2.0)
     for i, sh in enumerate(shots):
         t0 = t(sh["from"]); t1 = t(sh["to"]) if "to" in sh else (t(shots[i + 1]["from"]) if i + 1 < len(shots) else end)
         fr = int((t0 + 0.55 * (t1 - t0)) * 30)
         out = sdir / f"s{i:02d}.png"
-        if not out.exists():
+        if not out.exists() or out.stat().st_mtime < fresh:
             step(f"still {i}", ["npx", "remotion", "still", "src/entry-flat.ts", "LongStory", out, f"--frame={fr}", f"--props={props}", "--scale=0.5"], cwd=VE)
-    step("contact sheet", ["ffmpeg", "-v", "error", "-y", "-pattern_type", "glob", "-i", str(sdir / "s??.png"), "-vf", "scale=480:-1,tile=7x8:padding=6", "-frames:v", "1", sdir / "sheet.png"])
+    step("contact sheet", ["ffmpeg", "-v", "error", "-y", "-pattern_type", "glob", "-i", str(sdir / "s??.png"), "-vf", "scale=480:-1,tile=7x10:padding=6", "-frames:v", "1", sdir / "sheet.png"])
     print(f"✅ stills: {sdir}/sheet.png"); sys.exit(0)
 
 # 3. render
