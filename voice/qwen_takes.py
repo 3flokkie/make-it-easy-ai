@@ -41,7 +41,8 @@ for s in (x.strip() for x in body.splitlines()):
 only = {int(x) for x in a.only.split(",")} if a.only else set(range(len(beats)))
 print(len(beats), "beats,", sum(len(b["t"]) for b in beats), "chars", flush=True)
 
-NUM = {"zweitausendsechs": "2006", "sechsundzwanzig": "26", "hundertneunzehnte": "119", "zwanzig": "20", "vierzig": "40", "neun": "9", "sechs": "6", "vierte": "4", "einundvierzig": "41"}
+NUM = {"zweitausendsechs": "2006", "sechsundzwanzig": "26", "hundertneunzehnte": "119", "zwanzig": "20", "vierzig": "40", "neun": "9", "sechs": "6", "vierte": "4", "einundvierzig": "41",
+       "neunzehnhundertachtundfünfzig": "1958", "achtundsechzig": "68", "vierundzwanzigste": "24", "neunzehn": "19", "dreißig": "30", "tausend": "1000", "fünften": "5", "fünfter": "5", "fünf": "5", "sechsten": "6", "sieben": "7", "zwei": "2", "drei": "3", "vier": "4"}
 def norm(t):
     t = t.lower()
     for k in sorted(NUM, key=len, reverse=True): t = re.sub(rf"\b{k}\b", NUM[k], t)
