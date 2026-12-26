@@ -6,7 +6,7 @@ lim(){ perl -e 'alarm shift; exec @ARGV' "$@"; }
 trap 'lim 120 $C stop -s $N; lim 60 $C sessions; lim 60 $C usage' EXIT
 s(){ echo "[$(date +%T)] $*"; }
 lim 60 $C usage | head -1; ok=; for g in ${GPU:-L4 T4}; do s "new $g"; lim 400 $C new -s $N --gpu $g && { ok=1; break; }; done; [ -n "$ok" ] || exit 1
-for f in *; do [ -f "$f" ] && { lim 900 $C upload -s $N "$f" "/content/$f" || exit 1; }; done
+for f in *; do [ -f "$f" ] && { for q in 1 2 3; do lim 900 $C upload -s $N "$f" "/content/$f" && break; s "upload $f: try $q failed"; [ $q = 3 ] && exit 1; sleep 5; done; }; done
 lim 300 $C upload -s $N "${SETUP:-$HERE/setup.py}" /content/_setup.py || exit 1
 s "setup + job"; lim 90 $C exec -s $N -f "$HERE/start.py" --timeout 60 | grep "JOB STARTED" || { s "job did not start"; exit 1; }
 END=$(($(date +%s) + ${LIMIT:-1800})); R=124
